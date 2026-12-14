@@ -1,0 +1,45 @@
+name: chess-tutor
+
+services:
+  dev:
+    build:
+      context: .
+      target: dev
+      args:
+        GO_VERSION: "1.23"
+        ALPINE_VERSION: "3.21"
+    image: chess-tutor:dev
+    init: true
+    working_dir: /app
+    # Permite alcançar o Ollama que roda no host WSL2 (fora do container).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["air", "-c", ".air.toml"]
+    ports:
+      - "8080:8080"
+    environment:
+      ADDR: "0.0.0.0:8080"
+      CONFIG_PATH: "/app/config.json"
+      STOCKFISH_PATH: "stockfish"
+      # Lidas do .env do host (não versionado) e repassadas ao container.
+      TUTOR_BASE_URL: "${TUTOR_BASE_URL:-}"
+      TUTOR_API_KEY: "${TUTOR_API_KEY:-}"
+      TUTOR_MODEL: "${TUTOR_MODEL:-}"
+      TUTOR_REASONING_EFFORT: "${TUTOR_REASONING_EFFORT:-}"
+    volumes:
+      # Código-fonte: alterações no host disparam rebuild do Air.
+      - .:/app
+      # Caches persistentes: sobrevivem a recriações do container.
+      - go-mod-cache:/go/pkg/mod
+      - go-build-cache:/root/.cache/go-build
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/health"]
+      interval: 20s
+      timeout: 6s
+      start_period: 15s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  go-mod-cache:
+  go-build-cache:

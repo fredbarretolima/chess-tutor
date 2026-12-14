@@ -1,0 +1,21 @@
+{
+  "server": {
+    "addr": "0.0.0.0:8080"
+  },
+  "engine": {
+    "path": "stockfish",
+    "multi_pv": 3,
+    "move_time_ms": 1500
+  },
+  "tutor": {
+    "base_url": "https://api.groq.com/openai/v1",
+    "api_key": "",
+    "model": "llama-3.3-70b-versatile",
+    "temperature": 0.3,
+    "max_tokens": 400,
+    "reasoning_effort": ""
+  },
+  "storage": {
+    "path": "./data/partidas.json"
+  }
+}

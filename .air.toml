@@ -1,0 +1,36 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  cmd = "go build -o ./tmp/server ./cmd/server"
+  bin = "./tmp/server"
+  include_ext = ["go", "html", "css", "js"]
+  exclude_dir = ["tmp", "data", ".git", "vendor"]
+  exclude_regex = ["_test\\.go"]
+  exclude_unchanged = true
+  delay = 500
+  stop_on_error = true
+  send_interrupt = true
+  # Valor < 1ms é interpretado pelo Air como milissegundos (500 = 500ms).
+  kill_delay = 500
+  log = "air.log"
+  # Polling é mais confiável com bind mounts no Docker Desktop (macOS/Windows).
+  # Em Linux nativo, pode trocar para false para reduzir uso de CPU.
+  poll = true
+  poll_interval = 1000
+
+[log]
+  time = true
+
+[color]
+  main = "magenta"
+  watcher = "cyan"
+  build = "yellow"
+  runner = "green"
+
+[misc]
+  clean_on_exit = true
+
+[screen]
+  clear_on_rebuild = false
+  keep_scroll = true

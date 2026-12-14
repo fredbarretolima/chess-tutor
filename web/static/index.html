@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Tutor de Xadrez</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/chessboard.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers/markers.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/promotion-dialog/promotion-dialog.css"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">♞</span>
+          <div>
+            <h1>Tutor de Xadrez</h1>
+            <p>Stockfish calcula. A LLM explica.</p>
+          </div>
+        </div>
+
+        <div class="header-meta">
+          <span class="engine-chip" id="engine-chip">
+            <span class="dot dot--pending" id="engine-dot" aria-hidden="true"></span>
+            <span id="engine-label">Verificando Stockfish…</span>
+          </span>
+          <span class="phase">Passo 4 · Jogo completo</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel board-panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Tabuleiro</span>
+              <h2 id="game-status">Carregando partida…</h2>
+            </div>
+            <button id="flip-board" class="button button--ghost button--small" type="button">
+              Virar tabuleiro
+            </button>
+          </div>
+
+          <div class="board-row">
+            <div class="eval-column">
+              <span id="eval-label" class="eval-label">—</span>
+              <div
+                class="eval-bar"
+                id="eval-bar"
+                role="img"
+                aria-label="Barra de avaliação do Stockfish"
+              >
+                <div class="eval-bar__white" id="eval-white"></div>
+              </div>
+            </div>
+
+            <div class="board-shell">
+              <div id="chessboard" class="board"></div>
+              <div id="board-fallback" class="board-fallback" hidden>
+                Não foi possível carregar o tabuleiro. Verifique o acesso ao CDN.
+              </div>
+            </div>
+          </div>
+
+          <div class="board-controls">
+            <button id="hint" class="button" type="button">Dica</button>
+            <button id="analyze" class="button" type="button">Analisar posição</button>
+            <button id="takeback" class="button button--ghost" type="button">Desfazer</button>
+            <button id="reset" class="button button--ghost" type="button">Nova partida</button>
+          </div>
+
+          <p id="board-message" class="board-message" role="status"></p>
+        </section>
+
+        <aside class="side">
+          <section class="panel tutor-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">Tutor ao vivo</span>
+                <h2>Explicação em streaming</h2>
+              </div>
+            </div>
+
+            <div class="tutor-meta" id="tutor-meta" hidden>
+              <span class="badge badge--accent" id="tutor-best">—</span>
+              <span class="badge" id="tutor-eval">—</span>
+              <span class="badge badge--muted" id="tutor-pv">—</span>
+            </div>
+
+            <div class="tutor-output" id="tutor-output" aria-live="polite" aria-busy="false">
+              <p id="tutor-placeholder" class="placeholder">
+                Faça um lance ou peça uma <strong>Dica</strong> para o tutor analisar a posição.
+              </p>
+              <p class="tutor-text"><span id="tutor-text"></span><span class="caret" id="tutor-caret" hidden aria-hidden="true"></span></p>
+            </div>
+
+            <p id="tutor-status" class="tutor-status" role="status"></p>
+          </section>
+
+          <section class="panel history-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">Partida</span>
+                <h2>Histórico</h2>
+              </div>
+              <span id="move-count" class="counter">0 lances</span>
+            </div>
+            <div id="history" class="history">
+              <p class="placeholder">Nenhum lance jogado.</p>
+            </div>
+          </section>
+
+          <section class="panel saves-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">Persistência</span>
+                <h2>Partidas salvas</h2>
+              </div>
+              <button
+                id="refresh-games"
+                class="button button--icon"
+                type="button"
+                title="Atualizar lista"
+                aria-label="Atualizar lista de partidas salvas"
+              >
+                ↻
+              </button>
+            </div>
+
+            <div class="save-form">
+              <input
+                id="save-name"
+                type="text"
+                maxlength="80"
+                placeholder="Nome da partida"
+                autocomplete="off"
+                aria-label="Nome da partida"
+              />
+              <button id="save-game" class="button button--small" type="button">Salvar</button>
+            </div>
+
+            <div id="saved-games" class="saved-games">
+              <p class="placeholder">Nenhuma partida salva ainda.</p>
+            </div>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="app-footer">
+        <span>Ambiente 100% Docker · Stockfish + LLM local/remota</span>
+        <span class="mono">localhost:8080</span>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+# Configuração local (pode conter segredos)
+config.json
+.env
+.env.local
+
+# Dados de partidas gerados em runtime
+data/*.json
+!data/.gitkeep
+
+# Hot-reload (Air)
+tmp/
+air.log
+
+# Artefatos locais de testes de navegador
+.playwright-mcp/
+
+# Binários e artefatos de build
+/server
+/chess-tutor
+*.exe
+*.test
+*.out
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
